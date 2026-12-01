@@ -97,7 +97,7 @@ To proof-read hidden slides (PDF export skips them):
 
 ```bash
 uv run --with python-pptx python ../scripts/make_help_slides.py templates/Template_X.pptx \
-    -o /tmp/visible.pptx --visible
+    -o /var/tmp/visible.pptx --visible
 ```
 
 ## Three ways to start

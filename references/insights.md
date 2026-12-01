@@ -65,3 +65,24 @@ patterns.
   be chronological (`II · 1929 París`), not one static part label repeated across
   three film slides. Always open every preview PNG before declaring done.
 - 2026-11-16 (ESP Cuba, option 2): For comparative film orals, keep history/biography in past and film plot in present (`En la película: … vive/sufre`) to avoid tense drift. Beginner SVC notes (3 short sentences, 1 action cue "Vemos el video: Ns") stay readable. Verify YouTube clips by extracted frames (ffmpeg) before embedding — a visually close scene can be the wrong film/episode context. When you replace a learner's manual PPTX, port all edits (order, wording, deletions) back into `slides/*.md` + `scripts/deck.py` (layout labels, KEPT, figure paths, video box ratio) so the next `render all` preserves them; re-run detectors on the final PDF.
+- 2026-12-01 (Neural ODE deck): When a matplotlib convergence chart uses a log
+  x-axis plus explicit `set_xticklabels`, the automatic log formatter can still
+  print overlapping minor labels. Plot against a linear `-log10(dt)` axis and
+  label the exact tick positions instead: clean, readable, zero collisions.
+- 2026-12-01 (Neural ODE deck): For an animated MP4 whose loop has two phases
+  (forward then reverse), the middle-frame poster can land exactly at the
+  turnaround and look empty. Offset the loop phase by a quarter cycle so the
+  poster shows a mid-sweep state while the animation remains seamless.
+- 2026-12-01 (submodule hygiene): The global pre-commit gate requires a
+  submodule's HEAD to be an ancestor of `refs/remotes/github/<branch>` or
+  `refs/remotes/gitlab/<branch>`; an `origin` remote alone is not enough. When
+  no real mirror is reachable, seed those refs from the local bare mirror and
+  keep remotes named exactly `github` and `gitlab` rather than bypassing hooks.
+- 2026-12-01 (submodule hygiene): After registering a submodule from a bare
+  mirror, the ignored `build/figs`, `build/anim` and `build/preview` artifacts
+  are absent in the fresh clone. Regenerate them in place; if the rebuild only
+  changes timestamp bytes in the tracked PPTX/PDF, restore those two files so
+  the working tree stays clean while all deliverable paths exist.
+- 2026-12-01 (dash gate): The gate scans tracked markdown, so a user-requested
+  title containing an em dash must be rendered with a colon or comma in the
+  slide head to pass. Always run the gate before writing the narrative.
