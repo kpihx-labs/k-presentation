@@ -24,7 +24,7 @@ patterns.
   deck project MUST run it FIRST in `make check`; renders rule adopted
   (`build/*` + `!build/*.pptx` + `!build/*.pdf`, renders always committed).
 - Baseline created 2026-08-25 during the consolidation of this skill onto
-  the "decks as code" doctrine (see `SKILL.md` changelog v3.0.0). No
+  the "decks as code" doctrine (see the `SKILL.md` changelog). No
   in-domain execution has happened yet under this doctrine from this
   kernel — the first non-trivial task in this domain should add its actual
   findings here, not this placeholder line.

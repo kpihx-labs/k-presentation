@@ -222,11 +222,11 @@ not re-derive them.
 
 ## Mandatory `check-dashes` (NEVER forget)
 
-Canonical is `scripts/check-dashes.sh` (global, single source, sources `libs/humanize/humanize_lib.sh` — not `skills/k-tex/assets/`). `scripts/check-dashes.sh` + `assets/Makefile` + `assets/.gitignore` are **copies** (not symlinks) of central `scripts/check-dashes.sh` + `skills/k-tex/assets/Makefile` / `.gitignore` into each new deck at scaffold. Every deck MUST run `sh scripts/check-dashes.sh` FIRST in `make build` (via `check:` target, must pass) — scans tracked `*.tex`+`*.md`+`*.txt`+`*.rst`+`*.adoc` for 4 blocked patterns `---`, `—` (U+2014), ` -- `, spaced ` – ` (U+2013). Exemptions: TeX `%` comments (`^[[:space:]]*%` in `.tex`), `^---$` HR/frontmatter (standalone `---`), interval `2024–2025` (`alnum–alnum` collé, only spaced ` – ` blocked). Makefile still calls `sh scripts/check-dashes.sh` first — script is a copy of central `scripts/check-dashes.sh`. Hook `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides write-time gate via same `libs/humanize/humanize_lib.js` (code whitelist `isCodeFile`).
+Canonical is `scripts/check-dashes.sh` (global, single source, sources `libs/humanize/humanize_lib.sh` — not `skills/k-tex/assets/`). `scripts/check-dashes.sh` and `assets/Makefile` are **symlinks** (registered in `assets/links.jsonc`) to the central `scripts/check-dashes.sh` and `skills/k-tex/assets/Makefile`; `assets/.gitignore` is a **copy** of `skills/k-tex/assets/.gitignore`, and each new deck copies it into its repo root (never symlink a `.gitignore`). Every deck MUST run `sh scripts/check-dashes.sh` FIRST in `make build` (via `check:` target, must pass) — scans tracked `*.tex`+`*.md`+`*.txt`+`*.rst`+`*.adoc` for blocked dash patterns (`---`, `—` U+2014, ` -- `, any `–` U+2013 — no interval exemption; use ASCII `2024-2025`). Exemptions: TeX `%` comments and standalone `---` frontmatter/HR. Makefile still calls `sh scripts/check-dashes.sh` first — the script is a symlink to the central one. Hook `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides write-time gate via same `libs/humanize/humanize_lib.js` (code whitelist `isCodeFile`).
 
 ## Standard Makefile & `.gitignore`
 
-Centralized in `skills/k-presentation/assets/Makefile` + `skills/k-presentation/assets/.gitignore` (copies of central `skills/k-tex/assets/Makefile` / `.gitignore` + central `scripts/check-dashes.sh`; `check:` calls `sh scripts/check-dashes.sh` FIRST). `check` gates `build`, `push` standalone. Renders rule: `build/*`+`!build/*.pdf`+`!build/*.pptx`.
+Centralized in `skills/k-presentation/assets/Makefile` (symlink to `skills/k-tex/assets/Makefile`) + `skills/k-presentation/assets/.gitignore` (copy of `skills/k-tex/assets/.gitignore`); `check:` calls `sh scripts/check-dashes.sh` FIRST. `check` gates `build`, `push` standalone. Renders rule: `build/*`+`!build/*.pdf`+`!build/*.pptx`.
 Setup rule: at deck scaffold, copy (never symlink) `assets/.gitignore` to `.gitignore` in the new repo root. Git cannot reliably read a symlinked `.gitignore` (proven 2026-09-17: `git status` warns `unable to access ... Too many levels of symbolic links` and silently drops its rules).
 
 ## Example repositories
@@ -236,10 +236,10 @@ If absent on disk, agents MUST clone them to `/tmp/` to inspect structure, slide
 
 | Deck | Profile / Style | Local Location | GitHub Remote | GitLab Remote |
 |---|---|---|---|---|
-| **`culling-presentation`** | Full R&D Professional (40 slides, Maven Pro + Roboto, 16 figures, `DxO-Template.pptx`) | `$HOME/Labs/KpihX-Labs/Culling/culling-presentation` | `https://github.com/KpihX/culling-presentation` | `https://gitlab.com/k-culling/culling-presentation` |
-| **`culling-presentation-x`** | Light X Academic (17 slides, Georgia / Century Gothic, 16 figures, `Template_X.pptx`) | `$HOME/Labs/KpihX-Labs/Culling/culling-presentation-x` | `https://github.com/KpihX/culling-presentation-x` | `https://gitlab.com/k-culling/culling-presentation-x` |
-| **`presentation-bunuel-filmografia`** | Oral ESP (LES 51201, option 1) — 12 planches, 3 clips, Template_X | `$HOME/Labs/Academic/X/3A/P1/Espagnol_Intermediaire-LES_51201/presentations/presentation-bunuel-filmografia` | `https://github.com/KpihX/presentation-bunuel-filmografia` | `https://gitlab.com/kpihx/presentation-bunuel-filmografia` |
-| **`presentation-cuba-homosexualidad-cine`** | Oral ESP (LES 51201, option 2) — 12 planches, 2 clips, Template_X | `$HOME/Labs/Academic/X/3A/P1/Espagnol_Intermediaire-LES_51201/presentations/presentation-cuba-homosexualidad-cine` | `https://github.com/KpihX/presentation-cuba-homosexualidad-cine` | `https://gitlab.com/kpihx/presentation-cuba-homosexualidad-cine` |
+| **`culling-presentation`** | Full R&D Professional (40 slides, Maven Pro + Roboto, 16 figures, `DxO-Template.pptx`) | `$HOME/Labs/KpihX-Labs/Culling/culling-presentation` | `https://github.com/kpihx-labs/culling-presentation` | `https://gitlab.com/kpihx-labs/culling-presentation` |
+| **`culling-presentation-x`** | Light X Academic (17 slides, Georgia / Century Gothic, 16 figures, `Template_X.pptx`) | `$HOME/Labs/KpihX-Labs/Culling/culling-presentation-x` | `https://github.com/kpihx-labs/culling-presentation-x` | `https://gitlab.com/kpihx-labs/culling-presentation-x` |
+| **`presentation-bunuel-filmografia`** | Oral ESP (LES 51201, option 1) — 12 planches, 3 clips, Template_X | `$HOME/Labs/Academic/X/3A/P1/Espagnol_Intermediaire-LES_51201/presentations/presentation-bunuel-filmografia` | `https://github.com/kpihx-labs/presentation-bunuel-filmografia` | `https://gitlab.com/kpihx-labs/presentation-bunuel-filmografia` |
+| **`presentation-cuba-homosexualidad-cine`** | Oral ESP (LES 51201, option 2) — 12 planches, 2 clips, Template_X | `$HOME/Labs/Academic/X/3A/P1/Espagnol_Intermediaire-LES_51201/presentations/presentation-cuba-homosexualidad-cine` | `https://github.com/kpihx-labs/presentation-cuba-homosexualidad-cine` | `https://gitlab.com/kpihx-labs/presentation-cuba-homosexualidad-cine` |
 
 ## References
 
@@ -253,7 +253,7 @@ If absent on disk, agents MUST clone them to `/tmp/` to inspect structure, slide
 | `references/ai-tools.md` | considering NotebookLM, Gamma, an image generator |
 | `references/pitfalls.md` | anything renders wrong |
 | `references/rules-soutenance-x.md` | any École polytechnique oral defence |
-| `references/alternative-mcp-approach.md` | you're wondering whether the retired MCP-tool workflow (v1.x) still applies, or chasing one of its three surviving lessons (native charts, the `shape_type==14` gotcha, the fact-rigor pass) |
+| `references/alternative-mcp-approach.md` | you're wondering whether the retired MCP-tool workflow still applies, or chasing one of its three surviving lessons (native charts, the `shape_type==14` gotcha, the fact-rigor pass) |
 | `references/insights.md` | before any non-trivial work in this domain (mandatory, see below) |
 
 ## Scripts
@@ -267,7 +267,7 @@ If absent on disk, agents MUST clone them to `/tmp/` to inspect structure, slide
 | `scripts/figkit.py` | matplotlib with inches as data units, plus duotone/tint/desaturate image treatments |
 | `scripts/preview.py` | pptx → PDF → PNG per slide + contact sheets |
 | `scripts/render.py` | entry-point skeleton: `figures \| deck \| preview \| check \| all` |
-| `scripts/check-dashes.sh` | copy of central `scripts/check-dashes.sh` (humanize, extended — 4 patterns, HR + interval exemptions, sources `libs/humanize/humanize_lib.js`; runs FIRST in `make build` via `check` target) |
+| `scripts/check-dashes.sh` | symlink → central `scripts/check-dashes.sh` (sources `libs/humanize/humanize_lib.sh`; no interval en-dash exemption; runs FIRST in `make build` via `check`) |
 
 ## Assets
 
