@@ -222,11 +222,11 @@ not re-derive them.
 
 ## Mandatory `check-dashes` (NEVER forget)
 
-Canonical is `scripts/check-dashes.sh` (global, single source, sources `libs/humanize/humanize_lib.sh` — not `skills/k-tex/assets/`). `scripts/check-dashes.sh` and `assets/Makefile` are **symlinks** (registered in `assets/links.jsonc`) to the central `scripts/check-dashes.sh` and `skills/k-tex/assets/Makefile`; `assets/.gitignore` is a **copy** of `skills/k-tex/assets/.gitignore`, and each new deck copies it into its repo root (never symlink a `.gitignore`). Every deck MUST run `sh scripts/check-dashes.sh` FIRST in `make build` (via `check:` target, must pass) — scans tracked `*.tex`+`*.md`+`*.txt`+`*.rst`+`*.adoc` for blocked dash patterns (`---`, `—` U+2014, ` -- `, any `–` U+2013 — no interval exemption; use ASCII `2024-2025`). Exemptions: TeX `%` comments and standalone `---` frontmatter/HR. Makefile still calls `sh scripts/check-dashes.sh` first — the script is a symlink to the central one. Hook `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides write-time gate via same `libs/humanize/humanize_lib.js` (code whitelist `isCodeFile`).
+Canonical is `scripts/check-dashes.sh` (global, single source, sources `libs/humanize/humanize_lib.sh` — not `skills/k-tex/assets/`). `scripts/check-dashes.sh` and `assets/Makefile` are **REAL COPIES** of the canonical gate (autonomy: publishable skill, no dependency on `.agents`; no `assets/links.jsonc` entry); keep them in sync with `$HOME/.agents/scripts/check-dashes.sh` and `skills/k-tex/assets/Makefile`; `assets/.gitignore` is a **copy** of `skills/k-tex/assets/.gitignore`, and each new deck copies it into its repo root (never symlink a `.gitignore`). Every deck MUST run `sh scripts/check-dashes.sh` FIRST in `make build` (via `check:` target, must pass) — scans tracked `*.tex`+`*.md`+`*.txt`+`*.rst`+`*.adoc` for blocked dash patterns (`---`, `—` U+2014, ` -- `, any `–` U+2013 — no interval exemption; use ASCII `2024-2025`). Exemptions: TeX `%` comments and standalone `---` frontmatter/HR. Makefile still calls `sh scripts/check-dashes.sh` first — the script is a real self-contained copy of the canonical gate. Hook `skills/k-opencode/scripts/plugins/opencode-hooks/modules/guards/humanize.ts` (merged, currently disabled in `guards.ts`) provides write-time gate via same `libs/humanize/humanize_lib.js` (code whitelist `isCodeFile`).
 
 ## Standard Makefile & `.gitignore`
 
-Centralized in `skills/k-presentation/assets/Makefile` (symlink to `skills/k-tex/assets/Makefile`) + `skills/k-presentation/assets/.gitignore` (copy of `skills/k-tex/assets/.gitignore`); `check:` calls `sh scripts/check-dashes.sh` FIRST. `check` gates `build`, `push` standalone. Renders rule: `build/*`+`!build/*.pdf`+`!build/*.pptx`.
+Centralized in `skills/k-presentation/assets/Makefile` (REAL COPY of `skills/k-tex/assets/Makefile`, autonomy: publishable skill, no dependency on `.agents`; keep in sync) + `skills/k-presentation/assets/.gitignore` (copy of `skills/k-tex/assets/.gitignore`); `check:` calls `sh scripts/check-dashes.sh` FIRST. `check` gates `build`, `push` standalone. Renders rule: `build/*`+`!build/*.pdf`+`!build/*.pptx`.
 Setup rule: at deck scaffold, copy (never symlink) `assets/.gitignore` to `.gitignore` in the new repo root. Git cannot reliably read a symlinked `.gitignore` (proven 2026-09-17: `git status` warns `unable to access ... Too many levels of symbolic links` and silently drops its rules).
 
 ## Example repositories
@@ -267,7 +267,7 @@ If absent on disk, agents MUST clone them to `/tmp/` to inspect structure, slide
 | `scripts/figkit.py` | matplotlib with inches as data units, plus duotone/tint/desaturate image treatments |
 | `scripts/preview.py` | pptx → PDF → PNG per slide + contact sheets |
 | `scripts/render.py` | entry-point skeleton: `figures \| deck \| preview \| check \| all` |
-| `scripts/check-dashes.sh` | symlink → central `scripts/check-dashes.sh` (sources `libs/humanize/humanize_lib.sh`; no interval en-dash exemption; runs FIRST in `make build` via `check`) |
+| `scripts/check-dashes.sh` | REAL COPY of the canonical gate `$HOME/.agents/scripts/check-dashes.sh` (autonomy: publishable skill, no dependency on `.agents`; keep in sync; sources `libs/humanize/humanize_lib.sh`; no interval en-dash exemption; runs FIRST in `make build` via `check`) |
 
 ## Assets
 
