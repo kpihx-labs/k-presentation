@@ -129,7 +129,7 @@ Copy `scripts/` into the deck folder, adapt `theme.py`, then write slides.
 
 ```
 <deck>/
-├── README.md      the format contract, and known limits
+├── README.md      the format contract, uv setup and execution, known limits
 ├── RULES.md       the rules that bind, quoted, and where each is honoured
 ├── theme.py       palette · fonts · bullet levels · geometry — once
 ├── slides.py      markdown → objects. Parses only.
@@ -137,9 +137,25 @@ Copy `scripts/` into the deck folder, adapt `theme.py`, then write slides.
 ├── figures/       figkit + one module per family, each exposing ALL
 ├── slides/        NN_name.md, A1_name.md for annexes
 ├── preview.py     pptx → PNG + contact sheets
-├── render.py      the single entry point
+├── pyproject.toml  uv project + pinned dependencies (created at init, maintained)
 └── build/         100 % regenerable — delete it and re-run
 ```
+
+**Always initialize with uv, in classic (non-package) mode.** Before copying
+scripts or writing slides, run `uv init --bare` in the deck folder (plain uv
+project, no build backend, no installable library).
+
+**Always create and maintain `pyproject.toml`.** Declare every imported package
+(typically `python-pptx`, `matplotlib`, `numpy`, `Pillow`, `lxml`, plus
+`networkx`/`imageio`/`sympy` for figures), set `requires-python = ">=3.12"` and
+`[tool.uv] package = false`. Keep it current for the deck's whole life: on each
+new import add it to `dependencies` and refresh `uv.lock` with `uv lock`. Never
+use ad-hoc `uv run --with ...` flags in the Makefile or `render.py` docstring:
+they bypass the project contract and break reproducible rebuilds.
+
+**Always write a README** at the root: `uv sync` (install), `uv run python
+render.py ...` (execution), the format contract and known limits. A deck without
+`pyproject.toml` and README is an incomplete scaffold.
 
 ### 6 — Write content first, styling never
 
