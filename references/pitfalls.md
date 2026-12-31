@@ -1,4 +1,4 @@
-# Pitfalls — defects reproduced, with the fix and the reason
+# Pitfalls  -  defects reproduced, with the fix and the reason
 
 Every entry here was observed on a real render, not inferred. Each was
 invisible in the code and obvious in the image. Do not re-derive them.
@@ -14,8 +14,8 @@ invisible in the code and obvious in the image. Do not re-derive them.
 
 **Cause.** A template's slide-number and date placeholders contain an automatic
 `<a:fld>`. `paragraph.runs` does not expose it, so clearing the runs leaves it
-in place, and it keeps rendering the slide's real index in the file — hidden
-instruction slides included — with your own text appended.
+in place, and it keeps rendering the slide's real index in the file  -  hidden
+instruction slides included  -  with your own text appended.
 
 **Fix.** When clearing a text frame, remove `a:fld` and `a:br` as well as
 `a:r`:
@@ -28,7 +28,7 @@ for tag in ("a:r", "a:fld", "a:br"):
 
 ### …and the doubling comes back anyway
 
-**Symptom.** The XML is provably clean — one run, the right text, no field —
+**Symptom.** The XML is provably clean  -  one run, the right text, no field  - 
 and the render still shows the auto value next to yours.
 
 **Cause.** Some renderers special-case the `dt` and `sldNum` placeholder
@@ -41,15 +41,15 @@ no field semantics attached.
 ### `add_slide()` silently skips footer placeholders
 
 **Symptom.** After `add_slide(layout)`, `slide.placeholders` yields `0, 10, 12`
-— but the layout clearly defines `idx=2` (date) and `idx=4` (slide number), so
+ -  but the layout clearly defines `idx=2` (date) and `idx=4` (slide number), so
 your page numbers appear nowhere.
 
 **Cause.** python-pptx clones title and body placeholders from the layout, not
 footer-category ones.
 
 **Fix.** Either deep-copy the element yourself
-(`slide.shapes._spTree.append(copy.deepcopy(ph._element))`) — but then read the
-entry above — or, better, use a plain text box at the layout's coordinates.
+(`slide.shapes._spTree.append(copy.deepcopy(ph._element))`)  -  but then read the
+entry above  -  or, better, use a plain text box at the layout's coordinates.
 
 ### An inserted picture reports the "wrong" `shape_type`
 
@@ -58,13 +58,13 @@ an image landed finds nothing, even though the picture is visibly there.
 
 **Cause.** Inserting into an existing **picture placeholder** (a
 `picture_with_caption`-style layout, via `placeholder.insert_picture(...)`)
-returns a `PlaceholderPicture`, not a plain `Picture` — its `shape_type` is
+returns a `PlaceholderPicture`, not a plain `Picture`  -  its `shape_type` is
 `14` (`PLACEHOLDER`), not `13`. (Ported from
 `references/alternative-mcp-approach.md`.)
 
 **Fix.** For a placeholder-inserted picture, check `shape.shape_type == 14
 and shape.image is not None`. `13` only applies to a picture added directly
-with `shapes.add_picture()` — what `deckkit.fit_picture` does, so it is
+with `shapes.add_picture()`  -  what `deckkit.fit_picture` does, so it is
 unaffected by this.
 
 ### Removing a slide leaves an orphan part
@@ -136,11 +136,11 @@ step, an absolute `marL`, and a coloured hanging bullet. See
 
 ### The bullet glyph glued to the text
 
-**Symptom.** `—repérer ce qui mérite l'attention`.
+**Symptom.** ` - repérer ce qui mérite l'attention`.
 
 **Cause.** An em dash fills almost all of a 0.26 in hanging indent.
 
-**Fix.** Make the hang the glyph width *plus* visible space — 0.38 in for an em
+**Fix.** Make the hang the glyph width *plus* visible space  -  0.38 in for an em
 dash at 18 pt.
 
 ### Accented capitals decompose
@@ -159,7 +159,7 @@ heading without depending on the available font.
 **Symptom.** `coût` renders `cou^t`, `août` renders `aou^t`, `Jusqu'où`
 renders `Jusqu'ou``. Meanwhile `problème`, `hôtel` and `très` are fine.
 
-**Diagnosis.** Check the source encoding first — the markdown was verified NFC,
+**Diagnosis.** Check the source encoding first  -  the markdown was verified NFC,
 so no combining characters. Then check the run text in the produced XML: it was
 correct. The defect is the *substituted* font used by the renderer, which lacks
 `û`, `ù` and the accented capitals. A `~/.config/fontconfig/fonts.conf` alias
@@ -177,7 +177,7 @@ one template: one layout drops to the secondary font while its neighbour stays
 on the primary.
 
 **Fix.** Set the font explicitly on every run. Mirror the template's own rule
-for the boundary — e.g. primary serif for the argument, secondary geometric for
+for the boundary  -  e.g. primary serif for the argument, secondary geometric for
 the apparatus (captions, breadcrumbs, page numbers).
 
 ---
@@ -188,7 +188,7 @@ the apparatus (captions, breadcrumbs, page numbers).
 
 **Symptom.** Six lines pinned to the top of a 4.6 in placeholder, three inches
 of white underneath. The slide reads as unfinished even though it respects the
-line budget — and "must not be empty" is usually the *binding* rule while the
+line budget  -  and "must not be empty" is usually the *binding* rule while the
 line count is only a habit.
 
 **Fix.** `text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE`. Same content, read
@@ -220,7 +220,7 @@ by a purpose-drawn figure.
 **Symptom.** A feedback arrow meant to loop under a row of boxes is not there.
 
 **Cause.** `arc3` computes its curvature from the chord, so a wide return arc
-passes *behind* the boxes it was meant to clear — and they are drawn at a
+passes *behind* the boxes it was meant to clear  -  and they are drawn at a
 higher zorder.
 
 **Fix.** An explicit three-segment path: down, across, up, with the arrowhead
@@ -261,7 +261,7 @@ preview. Generate a visible copy to proof-read them.
 
 **Symptom.** Two slides showed a frozen PNG with an old label.
 
-**Cause.** `check` only asked whether the file existed — the wrong question.
+**Cause.** `check` only asked whether the file existed  -  the wrong question.
 
 **Fix.** Cross the set of keys declared by slides with the set produced by the
 figure builders, in **both** directions, and fail on either orphan.

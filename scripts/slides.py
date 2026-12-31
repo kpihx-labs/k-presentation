@@ -51,7 +51,7 @@ import yaml
 
 #: Deepest level that survives projection. Override from your `theme.py`:
 #: `slides.MAX_LEVEL = len(theme.LEVELS) - 1`. Keep it at 1 unless you have
-#: measured otherwise — see references/typography.md.
+#: measured otherwise  -  see references/typography.md.
 MAX_LEVEL = 1
 
 #: Two spaces per level. Tabs are expanded, so a mis-configured editor cannot
@@ -125,7 +125,7 @@ class Slide:
         """Annexes follow the conclusion and are numbered separately.
 
         Many presentation rules allow back-up slides after the closing slide
-        without counting them in the slide budget — and they are read on
+        without counting them in the slide budget  -  and they are read on
         demand, not grasped at a glance, so density caps do not apply to them.
         """
         return self.path.name.startswith("A")
@@ -161,7 +161,7 @@ class Slide:
 
         This is the quantity most presentation rules cap ("fewer than six
         lines per slide"). Figures, tables and timelines are governed by other
-        sentences and should be exempted by layout — see deck.py.
+        sentences and should be exempted by layout  -  see deck.py.
         """
         n = sum(len(s.bullets) for s in self.sections)
         n += sum(1 for s in self.columns)
@@ -177,7 +177,7 @@ def parse(path: pathlib.Path) -> Slide:
     try:
         meta = yaml.safe_load(m.group(1)) or {}
     except yaml.YAMLError as exc:
-        raise SystemExit(f"{path.name}: invalid YAML front-matter — {exc}")
+        raise SystemExit(f"{path.name}: invalid YAML front-matter  -  {exc}")
     if not isinstance(meta, dict):
         raise SystemExit(f"{path.name}: front-matter must be a mapping.")
     if "layout" not in meta:

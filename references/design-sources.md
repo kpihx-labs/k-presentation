@@ -21,15 +21,15 @@ close the tab.
 ## Palettes
 
 - **The template's own theme.** `inspect_template.py` prints it. If a template
-  exists, this is not a choice you get to make — and that is a relief.
-- **Adobe Color**, **Coolors**, **Color Hunt** — for generating and checking
+  exists, this is not a choice you get to make  -  and that is a relief.
+- **Adobe Color**, **Coolors**, **Color Hunt**  -  for generating and checking
   harmonies quickly.
-- **ColorBrewer** — the serious one for data: sequential, diverging and
+- **ColorBrewer**  -  the serious one for data: sequential, diverging and
   qualitative scales built for perceptual uniformity and colour-blind safety.
   Use it for anything with a legend.
-- **Viz Palette** — pastes your palette and simulates colour-vision
+- **Viz Palette**  -  pastes your palette and simulates colour-vision
   deficiencies plus small-area rendering. Run every data palette through it.
-- **WebAIM Contrast Checker** — a projector is a bad screen in a bright room.
+- **WebAIM Contrast Checker**  -  a projector is a bad screen in a bright room.
   Aim well above the 4.5:1 web minimum for body text.
 
 Steal a palette from a painting, a book jacket or a film still rather than from
@@ -37,11 +37,11 @@ another deck. It will be better and it will be yours.
 
 ## Type
 
-- **Google Fonts** — free, licence-clean, and the practical default. Reliable
+- **Google Fonts**  -  free, licence-clean, and the practical default. Reliable
   display serifs: Playfair Display, Fraunces, Source Serif, Lora, Libre
   Baskerville. Reliable neutral sans: Inter, Source Sans, Work Sans, IBM Plex
   Sans, Manrope.
-- **Fontsource / Fontshare** — well-made free families beyond Google's.
+- **Fontsource / Fontshare**  -  well-made free families beyond Google's.
 - **Font pairing:** do not overthink it. Display serif + neutral sans, or
   neutral sans + monospace for technical decks. Never two serifs, never two
   display faces.
@@ -52,7 +52,7 @@ another deck. It will be better and it will be yours.
 
 ## Icons and pictograms
 
-- **Lucide**, **Feather**, **Phosphor**, **Tabler** — coherent line families,
+- **Lucide**, **Feather**, **Phosphor**, **Tabler**  -  coherent line families,
   permissive licences. Take icons from **one** family only.
 - Rules often require pictograms to be "univocal and not open to
   interpretation". A monogram or a numbered disc with the role written under it
@@ -60,9 +60,9 @@ another deck. It will be better and it will be yours.
 
 ## Images
 
-- **Unsplash**, **Pexels** — permissive, but everyone uses the same twenty
+- **Unsplash**, **Pexels**  -  permissive, but everyone uses the same twenty
   photos; treat them (`visual-systems.md`) or avoid them.
-- **Public-domain archives** — Rijksmuseum, Met Open Access, Library of
+- **Public-domain archives**  -  Rijksmuseum, Met Open Access, Library of
   Congress, Wikimedia Commons, Internet Archive, Biodiversity Heritage Library,
   Old Book Illustrations. Engravings and plates carry gravity that stock
   photography cannot, and they duotone beautifully.
@@ -71,22 +71,22 @@ another deck. It will be better and it will be yours.
 
 ## Looking at good decks
 
-- Read `assets/exs/Presentation_Mother_Mirror.pdf` in this skill first — it is dissected in
-  `visual-systems.md`.
+- Read `references/visual-systems.md` and `assets/pi-deck/vendor/tokens.css` first:
+  they define the locked k-ui visual system for both deck engines.
 - Conference talk decks from people who present for a living, published slide
   archives from research groups, and investor-deck teardowns are more useful
   than "presentation inspiration" galleries, which optimise for screenshots
   rather than for a room.
-- **Information Is Beautiful**, **Flowing Data**, **The Pudding** — for how to
+- **Information Is Beautiful**, **Flowing Data**, **The Pudding**  -  for how to
   make a figure carry an argument.
 
 ## Books worth the evening
 
-- Robin Williams, *The Non-Designer's Design Book* — proximity, alignment,
+- Robin Williams, *The Non-Designer's Design Book*  -  proximity, alignment,
   repetition, contrast. Four ideas, and they fix most decks.
-- Edward Tufte, *The Visual Display of Quantitative Information* — for figures.
-- Garr Reynolds, *Presentation Zen* — for restraint.
-- Ellen Lupton, *Thinking with Type* — for the type pair.
+- Edward Tufte, *The Visual Display of Quantitative Information*  -  for figures.
+- Garr Reynolds, *Presentation Zen*  -  for restraint.
+- Ellen Lupton, *Thinking with Type*  -  for the type pair.
 
 ## The honest caveat
 

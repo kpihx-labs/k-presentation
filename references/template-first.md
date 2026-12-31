@@ -8,7 +8,7 @@ Reproducing all that by hand always drifts, and the drift is exactly what a
 reviewer notices. Build on the file.
 
 Where none exists, `deckkit.open_deck()` with no argument gives you a blank
-16:9 document and you become the design authority — legitimate, but then write
+16:9 document and you become the design authority  -  legitimate, but then write
 the palette down and hold to it (`visual-systems.md`).
 
 ## Phase 1, always: map it
@@ -24,7 +24,7 @@ You are looking for five things.
 legitimate source of a brand colour. Never eyedrop a screenshot.
 
 **The body levels.** Sizes, fonts, and above all `marL`. If every level shows
-`marL=0`, the template carries hierarchy by size alone — the single most common
+`marL=0`, the template carries hierarchy by size alone  -  the single most common
 cause of an illegible deck. See `typography.md`.
 
 **The layout inventory.** Exact names, because a slide's `layout:` must match
@@ -53,7 +53,7 @@ every deck so the rules travel with the file.
 **Keep them.** `deckkit.drop_slides_after(prs, keep=3)`. Ask before deleting.
 You can add your own with `scripts/make_help_slides.py`, which reads the theme,
 the levels and the layout inventory and writes them onto hidden sheets in the
-template's own colours — idempotent, and inserted after any leading hidden run
+template's own colours  -  idempotent, and inserted after any leading hidden run
 so official slides stay first.
 
 ## Choosing a layout, and when to stop
@@ -72,7 +72,7 @@ starts looking assembled. That judgement was made four times in
 
 Read from it, never write to it. It is shared, it may be revised, and a deck
 that silently edits its template will surprise the next person. Everything this
-skill does — covers, text boxes at layout coordinates, explicit indents — is a
+skill does  -  covers, text boxes at layout coordinates, explicit indents  -  is a
 way of respecting that.
 
 ## Slide size

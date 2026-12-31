@@ -1,22 +1,25 @@
-# Visual systems — why some decks look art directed
+# Visual systems  -  why some decks look art directed
 
 A deck reads as designed when the viewer cannot tell where one element was
 sourced and another authored. It reads as assembled when they can. Almost
 everything below is about removing that tell.
 
-Read this when the goal is not merely "correct" but *beautiful and coherent* —
+Read this when the goal is not merely "correct" but *beautiful and coherent*  - 
 a narrative deck, a keynote, a subject that deserves atmosphere.
 
-The worked example is real and shipped with the skill:
-**`assets/exs/Presentation_Mother_Mirror.pdf`** — 14 slides on Winnicott's mirror role,
-generated with Google NotebookLM. It is the highest-quality reference in this
-repo. Open it before designing anything.
+The shipped visual system is the **pi-ui deck kernel**
+(`assets/pi-deck/`): D1 Obsidienne / L1 Brume gradients from `vendor/tokens.css`,
+T3 Net contrast, 4px / 8px radii, Inter self-hosted, and a live sculptural
+π-field. Study the principles below and apply them to your own narrative deck;
+third-party reference PDFs are intentionally not shipped in this public skill.
 
 ---
 
-## 1. What that deck actually does
+## 1. What a disciplined deck actually does
 
-Measured, not guessed — the palette below was sampled from the rendered pages.
+The same devices hold whether you use Engine A (pi-ui HTML) or Engine B
+(python-pptx with `tokens_pptx`): one atmospheric ground, one semantic accent,
+one illustration register held across the whole deck, and litote for every card.
 
 ### A ground, not a background
 
@@ -29,7 +32,7 @@ Measured, not guessed — the palette below was sampled from the rendered pages.
 | cool grey-blue | ~`#7F8C99` | used **semantically**, see below |
 
 The decisive move is the first row. Every illustration is drawn *on the same
-cream*, so a full-bleed drawing has no edge — the eye reads one surface, not a
+cream*, so a full-bleed drawing has no edge  -  the eye reads one surface, not a
 picture placed on a page. Slide 1 (a charcoal eye with a face in the iris) has
 no visible boundary at all.
 
@@ -45,18 +48,18 @@ isolation and carries its own aesthetic.
 Two devices reinforce it:
 
 - **A recurring character.** The dark-haired woman on slides 6 and 7 is the
-  same design — same solid-black chignon, same treatment. A deck with recurring
+  same design  -  same solid-black chignon, same treatment. A deck with recurring
   characters reads as one book.
 - **Colour carrying meaning.** Slide 4 renders the unresponsive face as a cold
   grey-blue marble head while the baby stays warm. Slide 11 puts a steel-blue
-  broken mirror against a warm cream eye — the *treatment is the argument*:
+  broken mirror against a warm cream eye  -  the *treatment is the argument*:
   Lacan's cold mirror versus Winnicott's warm one. Colour is not decoration
   there; it is the claim.
 
 ### Photographs made to behave
 
 Slide 5 is the exception that proves the rule: two real photographs, Venetian
-masks and a wooden prosthetic arm. They survive because they are disciplined —
+masks and a wooden prosthetic arm. They survive because they are disciplined  - 
 identical panel size, identical aspect, symmetric placement, a thin rule
 between, and hues that stay inside the palette (warm gold, desaturated grey).
 Nothing about them is left to chance.
@@ -78,14 +81,14 @@ look improvised; fourteen built from six archetypes look composed.
 
 ### Typography
 
-A high-contrast display serif for every title and heading — always centred,
-always the same height — and a neutral humanist sans for body text. Sizes vary
+A high-contrast display serif for every title and heading  -  always centred,
+always the same height  -  and a neutral humanist sans for body text. Sizes vary
 a lot; weights barely. Contrast comes from **scale**, not from bold.
 
 ### Emphasis inside the sentence
 
 This is the device most pipelines cannot do and it is everywhere in that deck:
-single words coloured in the accent, mid-sentence — `le lieu`, `aliénante`,
+single words coloured in the accent, mid-sentence  -  `le lieu`, `aliénante`,
 `respiration ontologique`. It guides the eye without shouting the way bold
 does. Two typographic gags earn their place too: the strike-through on
 *apperception* (slide 4), and the mirror-handle flourish that doubles as the
@@ -94,7 +97,7 @@ full stop on the cover.
 ### No page furniture at all
 
 No page numbers, no footers, no breadcrumb. A narrative deck earns that; an
-academic one usually cannot — see `rules-soutenance-x.md`, where numbering is
+academic one usually cannot  -  see `rules-soutenance-x.md`, where numbering is
 mandatory.
 
 ---
@@ -103,7 +106,7 @@ mandatory.
 
 Not a hypothetical: here is where each device lives.
 
-### The ground — the one thing to get right first
+### The ground  -  the one thing to get right first
 
 ```python
 # theme.py
@@ -137,7 +140,7 @@ Mapping `white` to the paper value is the trick: `figkit` uses it for
 same value and the seam disappears. Verify by rendering one full-bleed figure
 and looking for an edge.
 
-### The illustration register — two honest routes
+### The illustration register  -  two honest routes
 
 **Drawn, in one hand.** Slide 3 of the reference is *already* within reach:
 simplified line heads, accent-coloured arrows, one caption under each step.
@@ -146,12 +149,12 @@ Slide 10's spine-plus-satellites is `figkit` too, minus the rendered scale. This
 route never dates, needs no licence, and is fully regenerable.
 
 **Generated, then subjugated.** For a charcoal eye or an engraved portrait,
-generate — but with **one style prompt reused verbatim** for every image:
+generate  -  but with **one style prompt reused verbatim** for every image:
 medium, paper colour named by hex, line weight, palette, framing, level of
 abstraction. Then run every result through the same treatment anyway:
 
 ```python
-# theme.py — the house treatment, one dict, passed everywhere
+# theme.py  -  the house treatment, one dict, passed everywhere
 IMAGE_TREATMENT = dict(treatment="duotone", dark=INK, light=PAPER, gamma=0.9)
 ```
 
@@ -161,7 +164,7 @@ figkit.treated_photo(
 )
 ```
 
-The treatment is what rescues coherence when the generator drifts — and it is
+The treatment is what rescues coherence when the generator drifts  -  and it is
 exactly what turns a stock portrait into a member of the family. `duotone`,
 `tint` and `desaturate` are in `figkit`; pick **one** per deck.
 
@@ -198,7 +201,7 @@ A hand-drawn charcoal eye is not coming out of matplotlib. Say so, and choose:
 either commission/generate the illustrations and treat them, or design a
 geometric visual language that is genuinely ours. Both are respectable. What is
 not respectable is a deck where three slides are illustrated and nine are bare
-because the budget ran out — that inconsistency is more visible than either
+because the budget ran out  -  that inconsistency is more visible than either
 choice.
 
 ---
@@ -209,13 +212,13 @@ Implemented in `scripts/figkit.py`. One per deck, no mixing.
 
 | Treatment | Strength | Use when |
 |---|---|---|
-| `duotone(dark, light)` | strong | photographs, portraits, archive material — their own colour is not information |
-| `tint(colour, alpha)` | medium | annotated figures, screenshots, coloured contours — structure must survive |
+| `duotone(dark, light)` | strong | photographs, portraits, archive material  -  their own colour is not information |
+| `tint(colour, alpha)` | medium | annotated figures, screenshots, coloured contours  -  structure must survive |
 | `desaturate(amount)` | mild | the deck already has one loud accent doing the talking |
-| `none` | — | a figure you authored, already in the palette |
+| `none` |  -  | a figure you authored, already in the palette |
 
-If an image carries information a treatment would destroy — a diagram whose
-meaning is in its colours — do not treat it. Give it a framed panel and let it
+If an image carries information a treatment would destroy  -  a diagram whose
+meaning is in its colours  -  do not treat it. Give it a framed panel and let it
 be visibly a quotation from elsewhere. A deliberate exception, stated in a
 caption, reads as rigour; an accidental one reads as carelessness.
 
@@ -224,11 +227,11 @@ caption, reads as rigour; an accidental one reads as carelessness.
 ## 4. Typographic atmosphere
 
 - **One pair, contrasted.** Display serif for the argument, neutral sans for the
-  apparatus — never two serifs. Both templates in `assets/` already declare
+  apparatus  -  never two serifs. Both templates in `assets/` already declare
   their pair; use theirs.
 - **Scale, not weight.** A 40 pt title over 18 pt body says more than bold 24
   over regular 24. Fix a ratio and hold it.
-- **Air as a material.** Generous margins read as confidence — but only when
+- **Air as a material.** Generous margins read as confidence  -  but only when
   something anchors them: a rule, a tag, a disc. Air plus nothing reads as an
   unfinished slide (see `pitfalls.md`).
 - **One vertical position per role.** Titles at one height, captions at one
@@ -257,7 +260,7 @@ A beautiful deck that cannot be shown is worthless.
 
 ---
 
-## 6. Checklist — run it on the contact sheets, not on one slide
+## 6. Checklist  -  run it on the contact sheets, not on one slide
 
 - [ ] Remove the content: would I still recognise the deck? (If not, there is
       no visual system.)

@@ -12,14 +12,14 @@ Two limits to keep in mind, both real:
   substitutes them, so line lengths and line breaks can differ from PowerPoint.
   The final check happens on the machine you will present from.
 * **Missing glyphs in the substitute.** A substituted face may lack characters
-  the original has — accented lowercase like `û`/`ù`, and accented capitals like
-  `È`/`Û`/`Ô` — and render them as a letter followed by a floating accent, so
+  the original has  -  accented lowercase like `û`/`ù`, and accented capitals like
+  `È`/`Û`/`Ô`  -  and render them as a letter followed by a floating accent, so
   "août" appears as "aou^t". That is an APPEARANCE bug, not a file bug: check
   the run text in the XML before changing a single word. A fontconfig alias may
   not help, because some renderers use their own substitution table.
 
 Hidden slides (`show="0"`) are excluded from PDF export. To proof-read them,
-regenerate a visible copy — see `make_help_slides.py --visible`.
+regenerate a visible copy  -  see `make_help_slides.py --visible`.
 """
 
 from __future__ import annotations

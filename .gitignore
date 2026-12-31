@@ -1,0 +1,14 @@
+# Heavy generated demo artifacts and personal reference decks are never shipped.
+# Regenerate any local reference material outside the skill repo.
+assets/exs/
+assets/templates/Template_Dark_Tech.pptx
+assets/templates/Template_Dark8tech2.pptx
+assets/templates/Template_AI_Marketing_Slidesgo.pptx
+assets/templates/Template_DxO.pptx
+
+# Build outputs
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/

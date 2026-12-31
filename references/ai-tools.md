@@ -1,20 +1,21 @@
-# Generative deck tools — when, and how to stay in control
+# Generative deck tools  -  when, and how to stay in control
 
 **Default: build with this stack.** It is versioned, diffable, reproducible,
 respects the template, enforces the rules, and the words stay in files you own.
 No hosted generator gives you that.
 
-There are still three situations where reaching outside is the right call, and
-one artifact in this skill proves the quality is real:
-`assets/exs/Presentation_Mother_Mirror.pdf` was generated with Google NotebookLM and is the best
-looking deck in the repo. Study it (`visual-systems.md`), and be honest about
-what produced it.
+There are still three situations where reaching outside is the right call.
+Hosted generators can produce a strong visual register, but they cannot enforce
+the non-relaxable litote gate or the k-ui token bridge. If you use one for
+illustrations, subjugate its output to the locked visual system
+(`references/visual-systems.md`, `assets/pi-deck/vendor/tokens.css`) and record
+the provenance honestly.
 
 ## When it is the right call
 
 **A visual register we cannot draw.** Charcoal, watercolour, engraving,
 painterly illustration. matplotlib draws diagrams, not drawings. If the deck
-needs that register, generate the images — then subjugate them to one style
+needs that register, generate the images  -  then subjugate them to one style
 prompt and one treatment.
 
 **A first draft of a narrative arc** on a subject you are still finding. Ask for
@@ -36,7 +37,7 @@ beyond a meeting.
 
 ## The tools, and what each is actually for
 
-Names and capabilities move fast — verify before relying on any of this.
+Names and capabilities move fast  -  verify before relying on any of this.
 
 | Tool | What it is really good at | Watch out for |
 |---|---|---|
@@ -49,7 +50,7 @@ Names and capabilities move fast — verify before relying on any of this.
 
 The tell of ordinary generated imagery is not quality, it is **incoherence**:
 each image was produced in isolation and carries its own aesthetic. The fix is
-process, not prompt quality — see below.
+process, not prompt quality  -  see below.
 
 ## If an agent has browser access
 
@@ -65,7 +66,7 @@ careful human:
    with `inspect_template.py` and rebuilt properly. A PNG is a dead end.
 4. **Re-verify every fact.** Treat generated content as a draft by a confident
    stranger.
-5. **Record provenance.** Which tool, which date, which prompt — in the deck's
+5. **Record provenance.** Which tool, which date, which prompt  -  in the deck's
    README.
 
 ## The hybrid that actually works
@@ -73,7 +74,7 @@ careful human:
 This is the recommended pattern when a deck needs a register we cannot draw:
 
 1. **Structure and words: ours.** The spine, the argument, the wording, the
-   speaker notes — markdown in `slides/`, under version control.
+   speaker notes  -  markdown in `slides/`, under version control.
 2. **Illustrations: generated, with one style prompt reused verbatim.** Medium,
    paper colour by hex, line weight, palette, framing, level of abstraction. One
    prompt, N subjects. Never one prompt per image.
@@ -95,7 +96,7 @@ result is fabrication. If a number appears on a slide, it came from a file you
 can point at.
 
 Make that a pass, not a hope: before the narrative is written, list every
-number the deck will claim and verify each against its source — a results
-CSV, a citation count, a measured log — and correct the deck (or the source)
+number the deck will claim and verify each against its source  -  a results
+CSV, a citation count, a measured log  -  and correct the deck (or the source)
 on any mismatch. A number nobody re-checked is a number nobody can defend
 under a question.

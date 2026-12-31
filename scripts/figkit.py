@@ -14,7 +14,7 @@ typography as a bullet slide. This is why `save()` never passes
 `bbox_inches="tight"`: tight cropping changes the PNG's dimensions and silently
 breaks the 1:1 mapping.
 
-Colours are injected, never defined here — your `theme.py` owns the palette.
+Colours are injected, never defined here  -  your `theme.py` owns the palette.
 
     import figkit
     figkit.use(palette={"navy": "#003E5C", ...}, serif=["Georgia", ...])
@@ -49,7 +49,7 @@ def use(
 
     `serif` is a font *stack*, not a weight: name the family you want first and
     real fallbacks after. Passing a weight instead (`fontweight="medium"`) is a
-    classic way to break `findfont` for any string containing an arrow — the
+    classic way to break `findfont` for any string containing an arrow  -  the
     fallback consulted for `→ ✓ ①` may have no medium cut, and the whole lookup
     degrades.
     """
@@ -87,7 +87,7 @@ def canvas(width_in: float, height_in: float):
 def save(fig, key: str) -> pathlib.Path:
     """Write `build/figs/<key>.png`. `key` is the string the markdown declares.
 
-    Never `bbox_inches="tight"` — see the module docstring.
+    Never `bbox_inches="tight"`  -  see the module docstring.
     """
     FIGS.mkdir(parents=True, exist_ok=True)
     path = FIGS / f"{key}.png"
@@ -247,7 +247,7 @@ def return_path(ax, start, end, drop, *, colour=None, lw=1.8, label=None, size=1
 
     Use this instead of an `arc3` with a large `rad` when the arrow must clear
     a row of boxes. `arc3` computes its curvature from the chord, so a wide
-    return arc passes BEHIND the very boxes it was meant to go around — and
+    return arc passes BEHIND the very boxes it was meant to go around  -  and
     since boxes are drawn at a higher zorder, the arrow simply disappears. An
     explicit three-segment path goes where you put it.
     """
@@ -324,7 +324,7 @@ def band(
     italic=False,
     align="center",
 ):
-    """A pale strip carrying one sentence — the takeaway of a figure."""
+    """A pale strip carrying one sentence  -  the takeaway of a figure."""
     ax.add_patch(
         FancyBboxPatch(
             (x, y),
@@ -396,7 +396,7 @@ def disc(ax, x, y, r, label, colour, *, size=17, ring=False):
 
 
 def tag(ax, x, y, text, *, colour=None, size=11, ha="left"):
-    """A small caps label — a zone heading inside a figure."""
+    """A small caps label  -  a zone heading inside a figure."""
     ax.text(
         x,
         y,
@@ -503,8 +503,8 @@ def duotone(img, dark: str, light: str, *, gamma: float = 1.0):
     them. Keep it identical across the deck.
 
     How strong the effect looks depends entirely on how SATURATED the two
-    endpoints are. Verified: mapping onto `#473D36` → `#F5F1EA` — a desaturated
-    brown and a cream — reads as a warm greyscale, which is subtle by design.
+    endpoints are. Verified: mapping onto `#473D36` → `#F5F1EA`  -  a desaturated
+    brown and a cream  -  reads as a warm greyscale, which is subtle by design.
     For an unmistakable duotone, give the dark end real chroma (a deep navy, a
     bottle green, an aubergine) and keep the light end near the paper. Render
     one image and look before committing the deck to a pair.
@@ -523,7 +523,7 @@ def tint(img, colour: str, *, alpha: float = 0.35, keep_luma: bool = True):
     """A flat colour veil over an image.
 
     Weaker than duotone and safer when the image carries information you must
-    not destroy — an annotated figure, a screenshot, a diagram with coloured
+    not destroy  -  an annotated figure, a screenshot, a diagram with coloured
     contours. `keep_luma` multiplies rather than blends, so structure survives.
     """
     import numpy as np
@@ -609,7 +609,7 @@ def treated_photo(
     elif treatment == "desaturate":
         img = desaturate(img, amount=amount)
     elif treatment != "none":
-        raise SystemExit(f"unknown treatment {treatment!r} — pick from {TREATMENTS}")
+        raise SystemExit(f"unknown treatment {treatment!r}  -  pick from {TREATMENTS}")
     else:
         img = np.asarray(img)
 

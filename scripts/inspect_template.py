@@ -3,11 +3,11 @@
 This is phase 1 of the k-presentation skill, and skipping it is how hours get lost. It
 answers, in one run, the four questions you cannot guess:
 
-1. What is the palette? (theme1.xml <a:clrScheme> — the only legitimate source
+1. What is the palette? (theme1.xml <a:clrScheme>  -  the only legitimate source
    of a "brand colour", never a screenshot eyedropper.)
 2. What does the master do to body text? Sizes, fonts, and crucially `marL`
    and the bullet char per level. Most templates leave `marL=0` on every level
-   and carry hierarchy by size alone — which is why so many decks have
+   and carry hierarchy by size alone  -  which is why so many decks have
    invisible indentation.
 3. What layouts exist, and for each one, every placeholder's `idx`, type and
    geometry in inches. Placeholder `idx` values are NOT in reading order; you
@@ -24,7 +24,7 @@ Usage
     uv run --with python-pptx python inspect_template.py deck.pptx --json > map.json
 
 `--slides` also dumps the existing slides: their layout, their paragraph
-levels and their notes. Use it to learn from a deck that already works — and to
+levels and their notes. Use it to learn from a deck that already works  -  and to
 find out whether its author expressed hierarchy with real levels or by typing
 dashes into level-0 text (see references/typography.md).
 """
@@ -194,13 +194,13 @@ def report(data: dict) -> None:
     print(f"slides     : {data['n_slides']}   layouts : {data['n_layouts']}")
 
     if data["theme"].get("colours"):
-        print("\n## theme palette (ppt/theme/*.xml) — the only legitimate source")
+        print("\n## theme palette (ppt/theme/*.xml)  -  the only legitimate source")
         for name, hexval in data["theme"]["colours"].items():
             print(f"   {name:<10} #{hexval}")
         print(f"   fonts: {', '.join(data['theme']['fonts'])}")
 
     if data["body_levels"]:
-        print("\n## master bodyStyle — check the marL column")
+        print("\n## master bodyStyle  -  check the marL column")
         print(
             f"   {'level':<10}{'size':>6}{'bold':>6}  {'font':<18}"
             f"{'marL':>9}{'indent':>9}  bullet"
@@ -244,12 +244,12 @@ def report(data: dict) -> None:
             )
         if layout["decorations"]:
             print("   note: baked shapes live in the LAYOUT. You cannot remove")
-            print("         them per slide — use them, or cover them with a")
+            print("         them per slide  -  use them, or cover them with a")
             print("         background-coloured rectangle.")
 
     for slide in data.get("slides", []):
         flag = " [hidden]" if slide["hidden"] else ""
-        print(f"\n## slide {slide['n']}{flag} — {slide['layout']!r}")
+        print(f"\n## slide {slide['n']}{flag}  -  {slide['layout']!r}")
         for p in slide["paragraphs"]:
             print(f"   idx={p['idx']!s:<5} level={p['level']}  {p['text']}")
         if slide["notes"]:

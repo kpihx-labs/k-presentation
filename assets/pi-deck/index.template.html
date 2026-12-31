@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__DECK_TITLE__</title>
+  <link rel="icon" type="image/svg+xml" href="vendor/logos/pi-ui.svg">
+  <script>
+    /* Pre-hydration OS-first resolution: zero FOUC, zero hardcoded theme. */
+    (function () {
+      try {
+        var s = localStorage.getItem("pi-ui-theme");
+        var mode = (s === "dark" || s === "light")
+          ? s
+          : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch (e) {
+        document.documentElement.setAttribute(
+          "data-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        );
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <canvas class="k-pi-canvas"
+    data-pi-default="shape:pi"
+    data-pi-cycle="shape:pi,logo:pi-ui,shape:bulb,shape:pi"
+    aria-hidden="true"></canvas>
+
+  <a href="#slide-1" class="deck-brand" aria-label="Deck home">
+    <img src="vendor/logos/pi-ui.svg" alt="" aria-hidden="true">
+    <span>__DECK_TITLE__</span>
+  </a>
+
+  <main class="deck-shell">
+    <div class="deck-stage">
+__DECK_SLIDES__
+    </div>
+  </main>
+
+  <div class="deck-chrome">
+    <span id="deck-title"></span>
+    <div class="deck-controls">
+      <button type="button" id="deck-theme-toggle" data-mode="dark" aria-label="Theme toggle" title="Theme">◐</button>
+      <button type="button" data-deck-nav="prev" data-pi-transition="shape:pi" aria-label="Previous slide">←</button>
+      <span id="deck-index">1 / 1</span>
+      <button type="button" data-deck-nav="next" data-pi-transition="shape:pi" aria-label="Next slide">→</button>
+    </div>
+  </div>
+
+  <aside id="deck-notes" class="deck-notes" data-open="false" aria-label="Speaker notes">
+    <h3>Speaker notes</h3>
+    <div class="deck-notes-body"></div>
+  </aside>
+
+  <script type="module" src="deck.mjs"></script>
+</body>
+</html>

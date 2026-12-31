@@ -11,7 +11,7 @@ patterns.
   learned.
 - Keep entries concise, actionable, and focused on anti-repeat value.
 - Reorganize, merge, or prune stale entries autonomously to keep signal high.
-- This file is for lessons learned *while doing the work* — a defect
+- This file is for lessons learned *while doing the work*  -  a defect
   reproduced on a real render belongs in `pitfalls.md` instead (permanent,
   curated); a retired workflow's lessons belong in
   `alternative-mcp-approach.md` (historical record). Keep the three files
@@ -20,14 +20,33 @@ patterns.
 ## Insights
 
 - 2026-09-05: `check-dashes.sh` wired as a symlink to the k-tex canonical copy
-  (registered in `assets/links.jsonc` as `presentation-check-dashes`) — every
+  (registered in `assets/links.jsonc` as `presentation-check-dashes`)  -  every
   deck project MUST run it FIRST in `make check`; renders rule adopted
   (`build/*` + `!build/*.pptx` + `!build/*.pdf`, renders always committed).
-- Baseline created 2026-08-25 during the consolidation of this skill onto
-  the "decks as code" doctrine. No
-  in-domain execution has happened yet under this doctrine from this
-  kernel — the first non-trivial task in this domain should add its actual
-  findings here, not this placeholder line.
+- 2026-12-31 (density gate): `render.py check` in deck repos silently raised
+  `deckkit.validate` caps from `5 lines / 6 words` to `6 lines / 14-15 words`
+  and excluded `title` and `top_image_cards` from `text_layouts`. Decks passed
+  green while projecting 128-151 words and up to 15 words per bullet. Fixed by
+  `scripts/litote.py`: LOCKED caps (6 words/line, 6 lines, 6 bullets, 36 body
+  words, 2 focal points) covering EVERY projected layout including covers and
+  card grids. Overrides now fail loudly; the only escape hatch is
+  `density_exception:` in `RULES.md` + `--allow-density-exception` on
+  template-bound `pptx` only, with a printed banner.
+- 2026-12-31 (font drift): `fc-match "Maven Pro"` resolves to Noto Sans on a
+  stock machine, and exported PDFs embedded NotoSans-Bold / ArialMT / Carlito.
+  `scripts/check_fonts.py` now gates `fc-match` and `pdffonts`, and
+  `--install-bundled` registers `assets/fonts/` in fontconfig before rendering.
+  Engine A self-hosts Inter so Playwright PDF embeds Inter deterministically.
+- 2026-12-31 (kernel alignment): zero k-ui imports existed across all four
+  presentation skills. `scripts/tokens_pptx.py` now parses the vendored
+  `assets/pi-deck/vendor/tokens.css` deterministically (no hardcoded hex), and
+  `scripts/check_deck_ui.py` blocks `#0B1120` / `#6D28D9` / `#FAFDFB` /
+  `#818CF8`, AI-cliche accents, radii > 8px, em-dash and silent cap overrides.
+- 2026-12-31 (engine split): default to Engine A (native pi-ui HTML/CSS/JS with
+  4-corner pi-field emergence, shared `shape:pi`, Lavoisier 680ms transitions,
+  `.k-reveal`, OS-first D1/L1, exact 960x540pt Playwright PDF) for KpihX-owned
+  talks; keep Engine B (python-pptx) for imposed external `.pptx` templates or
+  required native editability. Both consume the same `slides/*.md` + litote gate.
 - 2026-11-01: X2025 formation-humaine soutenances use a 10-minute limit and
   recommend roughly 10 useful slides, unlike the X2024 2A directive's
   15-minute / 12-slide budget. Always bind timing to the supplied directive,
@@ -64,7 +83,7 @@ patterns.
   figures. Put chronology early in the spine (never as annexe). Breadcrumbs must
   be chronological (`II · 1929 París`), not one static part label repeated across
   three film slides. Always open every preview PNG before declaring done.
-- 2026-11-16 (ESP Cuba, option 2): For comparative film orals, keep history/biography in past and film plot in present (`En la película: … vive/sufre`) to avoid tense drift. Beginner SVC notes (3 short sentences, 1 action cue "Vemos el video: Ns") stay readable. Verify YouTube clips by extracted frames (ffmpeg) before embedding — a visually close scene can be the wrong film/episode context. When you replace a learner's manual PPTX, port all edits (order, wording, deletions) back into `slides/*.md` + `scripts/deck.py` (layout labels, KEPT, figure paths, video box ratio) so the next `render all` preserves them; re-run detectors on the final PDF.
+- 2026-11-16 (ESP Cuba, option 2): For comparative film orals, keep history/biography in past and film plot in present (`En la película: … vive/sufre`) to avoid tense drift. Beginner SVC notes (3 short sentences, 1 action cue "Vemos el video: Ns") stay readable. Verify YouTube clips by extracted frames (ffmpeg) before embedding  -  a visually close scene can be the wrong film/episode context. When you replace a learner's manual PPTX, port all edits (order, wording, deletions) back into `slides/*.md` + `scripts/deck.py` (layout labels, KEPT, figure paths, video box ratio) so the next `render all` preserves them; re-run detectors on the final PDF.
 - 2026-12-01 (Neural ODE deck): When a matplotlib convergence chart uses a log
   x-axis plus explicit `set_xticklabels`, the automatic log formatter can still
   print overlapping minor labels. Plot against a linear `-log10(dt)` axis and
