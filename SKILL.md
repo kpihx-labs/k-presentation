@@ -129,6 +129,7 @@ Run `python3 <k-ui>/pi-ui/scripts/check_ui.py dist` before finalizing.
    `assets/pi-deck/vendor/tokens.css`; zero hardcoded palette hex):
    ```python
    from tokens_pptx import get_theme_palette, get_bg_stops, get_hex
+
    deckkit.set_gradient_background(slide, get_bg_stops("light"))  # L1 Brume
    deckkit.rounded_card(slide, box, get_hex("light", "--k-bg-surface"))
    ```

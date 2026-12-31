@@ -30,9 +30,12 @@ def budget(all_slides, *, words_per_minute: int = 140, talk_minutes: int = 15) -
     talk = [s for s in all_slides if not s.is_annexe]
     words = sum(len(s.notes.split()) for s in talk)
     minutes = words / words_per_minute
-    print(f"[deck] speaking budget ({words_per_minute} wpm): {words} words, "
-          f"~{minutes:.1f} min ({'within' if minutes <= talk_minutes else 'OVER'} "
-          f"the {talk_minutes} min limit).")
+    print(
+        f"[deck] speaking budget ({words_per_minute} wpm): {words} words, "
+        f"~{minutes:.1f} min ({'within' if minutes <= talk_minutes else 'OVER'} "
+        f"the {talk_minutes} min limit)."
+    )
+
 
 PI_DECK = ROOT.parent / "assets" / "pi-deck"
 _INLINE = re.compile(r"(\*\*.+?\*\*|__.+?__|\*.+?\*)", re.DOTALL)
@@ -47,7 +50,9 @@ def inline(text: str) -> str:
         if part.startswith("**") and part.endswith("**"):
             out.append(f"<strong>{html.escape(part[2:-2])}</strong>")
         elif part.startswith("__") and part.endswith("__"):
-            out.append(f'<span style="color:var(--k-accent)">{html.escape(part[2:-2])}</span>')
+            out.append(
+                f'<span style="color:var(--k-accent)">{html.escape(part[2:-2])}</span>'
+            )
         elif part.startswith("*") and part.endswith("*") and len(part) > 2:
             out.append(f"<em>{html.escape(part[1:-1])}</em>")
         else:
@@ -75,8 +80,10 @@ def card_html(sec) -> str:
 
 def slide_html(s, out_dir: pathlib.Path) -> str:
     title = html.escape(s.title, quote=True)
-    parts = [f'<section class="deck-slide" data-title="{title}" '
-             f'data-notes="{html.escape(s.notes, quote=True)}">']
+    parts = [
+        f'<section class="deck-slide" data-title="{title}" '
+        f'data-notes="{html.escape(s.notes, quote=True)}">'
+    ]
 
     if s.get("part"):
         parts.append(f'<p class="deck-kicker">{inline(s.get("part"))}</p>')
@@ -90,7 +97,9 @@ def slide_html(s, out_dir: pathlib.Path) -> str:
         parts.append(f'<p class="deck-lead">{inline(" ".join(body_texts))}</p>')
 
     if s.get("quote"):
-        parts.append(f'<blockquote class="deck-quote">{inline(s.get("quote"))}</blockquote>')
+        parts.append(
+            f'<blockquote class="deck-quote">{inline(s.get("quote"))}</blockquote>'
+        )
 
     cards = "".join(card_html(sec) for sec in s.columns)
     if cards:
@@ -105,7 +114,9 @@ def slide_html(s, out_dir: pathlib.Path) -> str:
             shutil.copy2(fig, out_dir / "assets" / f"{s.figure}.png")
             src = f"assets/{s.figure}.png"
     if src:
-        parts.append(f'<figure class="deck-figure"><img src="{html.escape(src, quote=True)}" alt=""></figure>')
+        parts.append(
+            f'<figure class="deck-figure"><img src="{html.escape(src, quote=True)}" alt=""></figure>'
+        )
     if s.get("caption"):
         parts.append(f'<p class="deck-caption">{inline(s.get("caption"))}</p>')
     for key in ("outcome", "takeaway", "subtitle"):
@@ -116,9 +127,15 @@ def slide_html(s, out_dir: pathlib.Path) -> str:
     return "\n".join(parts)
 
 
-def build(slides_dir: pathlib.Path, out_dir: pathlib.Path, title: str, *,
-          rules: pathlib.Path | None = None, allow_density_exception: bool = False,
-          pdf_theme: str | None = None) -> int:
+def build(
+    slides_dir: pathlib.Path,
+    out_dir: pathlib.Path,
+    title: str,
+    *,
+    rules: pathlib.Path | None = None,
+    allow_density_exception: bool = False,
+    pdf_theme: str | None = None,
+) -> int:
     all_slides = slidesmod.load(slides_dir)
     problems = litote.check_slides(
         all_slides,
@@ -127,8 +144,10 @@ def build(slides_dir: pathlib.Path, out_dir: pathlib.Path, title: str, *,
         allow_density_exception=allow_density_exception,
     )
     if problems:
-        print("[litote] NON-RELAXABLE GATE FAILED (pi-ui-html has .k-reveal; "
-              "move detail into notes or hidden reveals):")
+        print(
+            "[litote] NON-RELAXABLE GATE FAILED (pi-ui-html has .k-reveal; "
+            "move detail into notes or hidden reveals):"
+        )
         for p in problems:
             print("  - " + p)
         return 1
@@ -155,8 +174,13 @@ def build(slides_dir: pathlib.Path, out_dir: pathlib.Path, title: str, *,
 
     if pdf_theme:
         from export_pdf import export
-        export(out_dir / "index.html", out_dir / "deck.pdf", theme=pdf_theme,
-               slide_count=len(all_slides))
+
+        export(
+            out_dir / "index.html",
+            out_dir / "deck.pdf",
+            theme=pdf_theme,
+            slide_count=len(all_slides),
+        )
     return 0
 
 
@@ -167,12 +191,21 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--title", default="pi-ui deck")
     ap.add_argument("--rules", type=pathlib.Path)
     ap.add_argument("--allow-density-exception", action="store_true")
-    ap.add_argument("--pdf", choices=("dark", "light"), default=None,
-                    help="Also export 16:9 PDF with forced theme")
+    ap.add_argument(
+        "--pdf",
+        choices=("dark", "light"),
+        default=None,
+        help="Also export 16:9 PDF with forced theme",
+    )
     args = ap.parse_args(argv)
-    return build(args.slides, args.out, args.title, rules=args.rules,
-                 allow_density_exception=args.allow_density_exception,
-                 pdf_theme=args.pdf)
+    return build(
+        args.slides,
+        args.out,
+        args.title,
+        rules=args.rules,
+        allow_density_exception=args.allow_density_exception,
+        pdf_theme=args.pdf,
+    )
 
 
 if __name__ == "__main__":

@@ -24,13 +24,12 @@ from __future__ import annotations
 import pathlib
 from dataclasses import dataclass
 
+import litote
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
-
-import litote
 
 EMU_PER_INCH = 914400
 #: k-ui geometry (tokens.css: --k-radius-sm 4px, --k-radius-md 8px at 96 dpi).
@@ -206,12 +205,12 @@ def clear(tf):
     Removes `a:fld` as well as `a:r`. This is the line people miss: a template's
     slide-number and date placeholders contain an automatic FIELD, which
     `paragraph.runs` does not expose. Leave it in place and the field keeps
-    rendering the slide's real index  -  hidden instruction slides included  - 
+    rendering the slide's real index  -  hidden instruction slides included  -
     with your own text appended: slide 2 came out as "52/12".
 
     Even with the field removed, some renderers re-inject the auto value next
     to your text for `dt`/`sldNum` placeholder TYPES. If you see that, stop
-    using those placeholders and use `textbox()` at the layout's coordinates  - 
+    using those placeholders and use `textbox()` at the layout's coordinates  -
     see `footer()`.
     """
     tf.word_wrap = True
@@ -892,7 +891,10 @@ def _token_colour(value: str) -> RGBColor:
     """Accept `#rrggbb` or `rgba(r, g, b, a)` from pi-ui CSS tokens."""
     s = str(value).strip()
     if s.startswith("rgba") or s.startswith("rgb"):
-        parts = [int(float(x.strip())) for x in s[s.find("(") + 1 : s.find(")")].split(",")[:3]]
+        parts = [
+            int(float(x.strip()))
+            for x in s[s.find("(") + 1 : s.find(")")].split(",")[:3]
+        ]
         return RGBColor(*parts)
     return RGBColor.from_string(s.lstrip("#"))
 
@@ -912,9 +914,7 @@ def rounded_card(
     via `adjustments[0]`, so `radius_in / min(w, h)` maps the CSS token to an
     exact geometry. Flat rectangles and >8px radii are forbidden by k-ui.
     """
-    shape = slide.shapes.add_shape(
-        MSO_SHAPE.ROUNDED_RECTANGLE, *box.as_emu()
-    )
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, *box.as_emu())
     shorter = max(0.01, min(box.width, box.height))
     shape.adjustments[0] = min(0.5, radius_in / shorter)
     shape.fill.solid()

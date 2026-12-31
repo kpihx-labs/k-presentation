@@ -24,13 +24,23 @@ import subprocess
 import sys
 
 BUNDLED = pathlib.Path(__file__).resolve().parent.parent / "assets" / "fonts"
-SUBSTITUTES = frozenset({
-    "noto sans", "arialmt", "arial", "carlito", "liberation sans",
-    "dejavu sans", "nimbus sans", "calibri",
-})
-_FAMILY = re.compile(r'HEAD_FONT\s*=\s*["\']([^"\']+)["\']|'
-                     r'BODY_FONT\s*=\s*["\']([^"\']+)["\']|'
-                     r'FONT_(?:SANS|SERIF|MONO|HEAD|BODY)?\s*=\s*["\']([^"\']+)["\']')
+SUBSTITUTES = frozenset(
+    {
+        "noto sans",
+        "arialmt",
+        "arial",
+        "carlito",
+        "liberation sans",
+        "dejavu sans",
+        "nimbus sans",
+        "calibri",
+    }
+)
+_FAMILY = re.compile(
+    r'HEAD_FONT\s*=\s*["\']([^"\']+)["\']|'
+    r'BODY_FONT\s*=\s*["\']([^"\']+)["\']|'
+    r'FONT_(?:SANS|SERIF|MONO|HEAD|BODY)?\s*=\s*["\']([^"\']+)["\']'
+)
 _TARGET = pathlib.Path.home() / ".local" / "share" / "fonts" / "k-presentation"
 
 
@@ -40,7 +50,10 @@ def norm(s: str) -> str:
 
 def fc_match(name: str) -> str:
     out = subprocess.run(
-        ["fc-match", "-f", "%{family}", name], capture_output=True, text=True
+        ["fc-match", "-f", "%{family}", name],
+        capture_output=True,
+        text=True,
+        check=False,
     )
     return out.stdout.strip().split(",")[0].strip()
 
@@ -53,7 +66,10 @@ def bundled_families() -> dict[str, pathlib.Path]:
         if p.suffix.lower() not in {".ttf", ".otf"}:
             continue
         out = subprocess.run(
-            ["fc-scan", "-f", "%{family}", str(p)], capture_output=True, text=True
+            ["fc-scan", "-f", "%{family}", str(p)],
+            capture_output=True,
+            text=True,
+            check=False,
         )
         for fam in out.stdout.strip().split(","):
             found[norm(fam)] = p
@@ -68,7 +84,9 @@ def install_bundled() -> None:
     subprocess.run(["fc-cache", "-f", str(_TARGET)], check=True, capture_output=True)
 
 
-def check_one(name: str, bundled: dict[str, pathlib.Path], *, do_install: bool) -> list[str]:
+def check_one(
+    name: str, bundled: dict[str, pathlib.Path], *, do_install: bool
+) -> list[str]:
     resolved = fc_match(name)
     if norm(resolved) == norm(name) or norm(name) in norm(resolved):
         print(f"[fonts] OK    {name!r} -> {resolved}")
@@ -83,14 +101,18 @@ def check_one(name: str, bundled: dict[str, pathlib.Path], *, do_install: bool) 
                 return []
             resolved = resolved2
         else:
-            hint = (" Bundled font available; run with --install-bundled to "
-                    "register it in fontconfig.")
+            hint = (
+                " Bundled font available; run with --install-bundled to "
+                "register it in fontconfig."
+            )
     print(f"[fonts] FAIL  {name!r} substitutes to {resolved!r}.{hint}")
     return [f"{name!r} -> {resolved!r} (substituted)"]
 
 
 def check_pdf(pdf: pathlib.Path) -> list[str]:
-    out = subprocess.run(["pdffonts", str(pdf)], capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(
+        ["pdffonts", str(pdf)], capture_output=True, text=True, check=True
+    ).stdout
     problems = []
     for line in out.splitlines()[2:]:
         parts = line.split()
@@ -108,7 +130,11 @@ def check_pdf(pdf: pathlib.Path) -> list[str]:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--fonts", default="", help="Comma-separated font families")
-    ap.add_argument("--from-theme", type=pathlib.Path, help="Parse HEAD_FONT/BODY_FONT from theme.py")
+    ap.add_argument(
+        "--from-theme",
+        type=pathlib.Path,
+        help="Parse HEAD_FONT/BODY_FONT from theme.py",
+    )
     ap.add_argument("--pdf", type=pathlib.Path, help="Also audit pdffonts output")
     ap.add_argument("--install-bundled", action="store_true")
     args = ap.parse_args(argv)
@@ -119,6 +145,7 @@ def main(argv: list[str]) -> int:
         names.extend(m for group in _FAMILY.findall(text) for m in group if m)
     if not names:
         from tokens_pptx import get_fonts
+
         names = list(get_fonts().values())
 
     bundled = bundled_families()

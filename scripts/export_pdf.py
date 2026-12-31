@@ -35,9 +35,13 @@ def export(
         page = browser.new_page(viewport={"width": 1600, "height": 900})
         page.emulate_media(media="print", color_scheme=theme)
         page.goto(html_path.as_uri(), wait_until="networkidle")
-        page.evaluate("(mode) => document.documentElement.setAttribute('data-theme', mode)", theme)
+        page.evaluate(
+            "(mode) => document.documentElement.setAttribute('data-theme', mode)", theme
+        )
         page.evaluate("() => document.fonts.ready")
-        page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+        page.evaluate(
+            "() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))"
+        )
         page.pdf(
             path=str(pdf_path),
             width="13.333in",
@@ -51,6 +55,7 @@ def export(
 
     if slide_count is not None:
         import subprocess
+
         info = subprocess.run(
             ["pdfinfo", str(pdf_path)], capture_output=True, text=True, check=True
         ).stdout

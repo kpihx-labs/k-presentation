@@ -46,7 +46,9 @@ PROJECTED_META_KEYS = (
 CARD_META_KEYS = ("cards", "kpis", "stats", "top_image_cards", "metrics", "pillars")
 
 _MARKUP = re.compile(r"\*\*|__|\*")
-_EXCEPTION_RE = re.compile(r"^\s*density_exception\s*:\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+_EXCEPTION_RE = re.compile(
+    r"^\s*density_exception\s*:\s*(.+?)\s*$", re.IGNORECASE | re.MULTILINE
+)
 
 
 def words(text: str) -> list[str]:

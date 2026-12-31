@@ -32,7 +32,9 @@ FIGURE_MODULES: tuple[str, ...] = ("badges", "flows")
 def figures(which: tuple[str, ...] = ()) -> None:
     for name in which or FIGURE_MODULES:
         if name not in FIGURE_MODULES:
-            raise SystemExit(f"unknown figure module {name!r} - pick from {FIGURE_MODULES}")
+            raise SystemExit(
+                f"unknown figure module {name!r} - pick from {FIGURE_MODULES}"
+            )
         module = importlib.import_module(f"figures.{name}")
         for build in module.ALL:
             build()
@@ -55,15 +57,20 @@ def check(*, engine: str = "pi-ui-html", allow_density_exception: bool = False) 
     if engine == "pptx":
         try:
             import deck
+
             problems.extend(deck.validate(all_slides))
         except (ImportError, AttributeError):
             pass
     problems.extend(check_deck_ui.scan(ROOT.parent, engine))
     talk = [s for s in all_slides if not s.is_annexe]
-    print(f"[check] {len(talk)} talk slide(s), {len(all_slides) - len(talk)} annexe(s), engine={engine}")
+    print(
+        f"[check] {len(talk)} talk slide(s), {len(all_slides) - len(talk)} annexe(s), engine={engine}"
+    )
     for s in all_slides:
         flag = "!!" if any(s.path.name in p for p in problems) else "  "
-        print(f"  {flag} {s.label:>3}  {s.layout:<26} {s.line_count} line(s)  {s.path.name}")
+        print(
+            f"  {flag} {s.label:>3}  {s.layout:<26} {s.line_count} line(s)  {s.path.name}"
+        )
     if problems:
         print("\n[check] problems:")
         for p in problems:
@@ -76,9 +83,21 @@ def check(*, engine: str = "pi-ui-html", allow_density_exception: bool = False) 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("cmd", nargs="?", default="all",
-                    choices=("figures", "deck", "deck-pptx", "deck-html", "pdf",
-                             "preview", "check", "all"))
+    ap.add_argument(
+        "cmd",
+        nargs="?",
+        default="all",
+        choices=(
+            "figures",
+            "deck",
+            "deck-pptx",
+            "deck-html",
+            "pdf",
+            "preview",
+            "check",
+            "all",
+        ),
+    )
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--engine", choices=("pi-ui-html", "pptx"), default="pi-ui-html")
     ap.add_argument("--allow-density-exception", action="store_true")
@@ -87,16 +106,22 @@ def main(argv: list[str]) -> int:
     args = ap.parse_args(argv)
 
     if args.cmd == "check":
-        return check(engine=args.engine, allow_density_exception=args.allow_density_exception)
+        return check(
+            engine=args.engine, allow_density_exception=args.allow_density_exception
+        )
     if args.cmd in ("figures", "all"):
         figures(tuple(args.rest) if args.cmd == "figures" else ())
     if args.cmd in ("deck-pptx", "deck", "all"):
         import deck
+
         deck.build()
     if args.cmd in ("deck-html", "all"):
         import build_deck_html
+
         rc = build_deck_html.build(
-            ROOT.parent / "slides", ROOT.parent / "dist", args.title,
+            ROOT.parent / "slides",
+            ROOT.parent / "dist",
+            args.title,
             rules=ROOT.parent / "RULES.md",
             allow_density_exception=args.allow_density_exception,
         )
@@ -104,10 +129,15 @@ def main(argv: list[str]) -> int:
             return rc
     if args.cmd == "pdf":
         import export_pdf
-        export_pdf.export(ROOT.parent / "dist" / "index.html",
-                          ROOT.parent / "build" / "deck.pdf", theme=args.theme)
+
+        export_pdf.export(
+            ROOT.parent / "dist" / "index.html",
+            ROOT.parent / "build" / "deck.pdf",
+            theme=args.theme,
+        )
     if args.cmd in ("preview", "all"):
         import preview
+
         preview.main()
     return 0
 

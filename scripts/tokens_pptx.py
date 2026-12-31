@@ -18,7 +18,13 @@ import pathlib
 import re
 import sys
 
-CSS_PATH = pathlib.Path(__file__).resolve().parent.parent / "assets" / "pi-deck" / "vendor" / "tokens.css"
+CSS_PATH = (
+    pathlib.Path(__file__).resolve().parent.parent
+    / "assets"
+    / "pi-deck"
+    / "vendor"
+    / "tokens.css"
+)
 
 # Audited anti-drift sentinels from blue-tinted obsidian / violet AI-cliche decks.
 FORBIDDEN_PALETTE_HEX = frozenset({"0B1120", "6D28D9", "FAFDFB", "818CF8"})
@@ -116,9 +122,18 @@ def scan_forbidden(paths: list[pathlib.Path]) -> list[str]:
     """Fail on the audited blue-tinted / AI-cliche hex sentinels."""
     hits: list[str] = []
     for p in paths:
-        if not p.is_file() or p.suffix.lower() not in {".py", ".html", ".css", ".md", ".tex", ".json"}:
+        if not p.is_file() or p.suffix.lower() not in {
+            ".py",
+            ".html",
+            ".css",
+            ".md",
+            ".tex",
+            ".json",
+        }:
             continue
-        for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        for n, line in enumerate(
+            p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1
+        ):
             for hx in _HEX.findall(line):
                 if hx.lstrip("#").upper() in FORBIDDEN_PALETTE_HEX:
                     hits.append(f"{p}:{n}: forbidden hex #{hx.lstrip('#').upper()}")
@@ -127,8 +142,12 @@ def scan_forbidden(paths: list[pathlib.Path]) -> list[str]:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--scan", nargs="*", type=pathlib.Path,
-                    help="Scan files for forbidden non-k-ui palette sentinels")
+    ap.add_argument(
+        "--scan",
+        nargs="*",
+        type=pathlib.Path,
+        help="Scan files for forbidden non-k-ui palette sentinels",
+    )
     args = ap.parse_args(argv)
     if args.scan is not None:
         hits = scan_forbidden(args.scan)
@@ -136,9 +155,11 @@ def main(argv: list[str]) -> int:
             print("[tokens_pptx] " + h)
         return 1 if hits else 0
     for mode in ("dark", "light"):
-        print(f"[tokens_pptx] {mode}: stops={get_bg_stops(mode)} "
-              f"accent={get_hex(mode, '--k-accent')} "
-              f"text={get_hex(mode, '--k-text-primary')}")
+        print(
+            f"[tokens_pptx] {mode}: stops={get_bg_stops(mode)} "
+            f"accent={get_hex(mode, '--k-accent')} "
+            f"text={get_hex(mode, '--k-text-primary')}"
+        )
     print(f"[tokens_pptx] geometry={get_geometry()} fonts={get_fonts()}")
     return 0
 
